@@ -54,7 +54,7 @@ mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';
 (venv_airflow_3.12) $ airflow db init  
 
 ### 디렉토리 생성  
-(venv_airflow_3.12) $ cd airflow
+(venv_airflow_3.12) $ cd airflow  
 (venv_airflow_3.12) $ mkdir dags plugins config
 <br/>
 ### airflow Create web User

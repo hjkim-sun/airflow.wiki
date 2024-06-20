@@ -11,10 +11,10 @@ $ /usr/bin/python3.12 -m venv venv_airflow_3.12
 $ source venv_airflow_3.12/bin/activate  
 
 ### airflow 라이브러리 설치  
-(airflow 버전은 최신 버전 확인하여 변경)
+(airflow 버전은 최신 버전 확인하여 변경)  
 (venv_airflow_3.12) $ pip install "apache-airflow[celery]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
 
-mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치
+mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치  
 (venv_airflow_3.12) $ pip install "apache-airflow[mysql]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
 
 ### OS 라이브러리 설치 

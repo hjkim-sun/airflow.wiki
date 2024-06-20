@@ -42,10 +42,10 @@ $ source venv_airflow_3.12/bin/activate
 (venv_airflow_3.12) $ cd airflow  
 (venv_airflow_3.12)~airflow$ vi airflow.cfg
 <br/>
-아래 파라미터 찾아 수정  
+(아래 파라미터 찾아 수정)  
 executor = CeleryExecutor  
 sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow_db  
-result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db
+result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db  
 broker_url = redis://127.0.0.1:6379/0
 <br/>
 <br/>

@@ -39,9 +39,11 @@ mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치
 (venv_airflow_3.12) $ cd airflow
 (venv_airflow_3.12)~airflow$ vi airflow.cfg
 <br/>
-아래 두 파라미터 찾아 수정  
+아래 파라미터 찾아 수정  
+executor = CeleryExecutor  
 sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow_db  
-result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db  
+result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db
+broker_url = redis://127.0.0.1:6379/0
 <br/>
 <br/>
 ### DB 스키마 셋업  
@@ -73,3 +75,11 @@ mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';
 (venv_airflow_3.12) $ airflow webserver  
 (venv_airflow_3.12) $ airflow scheduler  
 (venv_airflow_3.12) $ airflow celery worker  
+<br/>
+웹 브라우저를 열고 localhost:8080 접속 및 example dag 수행하여 정상 처리되는지 확인 
+프로세스를 백그라운드로 실행할 경우 -D 옵션 추가 
+# airflow start 
+(venv_airflow_3.12) $ airflow webserver -D  
+(venv_airflow_3.12) $ airflow scheduler -D  
+(venv_airflow_3.12) $ airflow celery worker -D  
+<br/>

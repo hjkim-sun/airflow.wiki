@@ -39,7 +39,7 @@ $ source venv_airflow_3.12/bin/activate
 <br/>
 <br/>
 ### 파라미터 수정  
-(venv_airflow_3.12) $ cd airflow
+(venv_airflow_3.12) $ cd airflow  
 (venv_airflow_3.12)~airflow$ vi airflow.cfg
 <br/>
 아래 파라미터 찾아 수정  

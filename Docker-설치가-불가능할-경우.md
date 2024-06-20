@@ -14,20 +14,19 @@ $ source venv_airflow_3.12/bin/activate
 (airflow 버전은 최신 버전 확인하여 변경)  
 (venv_airflow_3.12) $ pip install "apache-airflow[celery]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
 
+### OS 라이브러리 설치 
+(venv_airflow_3.12) $ sudo apt install python3.12-dev pkg-config libmysqlclient-dev build-essential  
+
 mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치  
 (venv_airflow_3.12) $ pip install "apache-airflow[mysql]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
-
-### OS 라이브러리 설치 
-(venv_airflow_3.12) $ sudo apt install python3.12-dev pkg-config libmysqlclient-dev  
-
+<br/>
 ### mysql 설치&시작
 (venv_airflow_3.12) $ sudo apt install mysql-server  
-(venv_airflow_3.12) $ sudo service mysql-server start  
+(venv_airflow_3.12) $ sudo service mysql start  
 
 ### Redis 설치
 (venv_airflow_3.12) $ sudo apt install redis  
 (venv_airflow_3.12) $ sudo service redis-server start  
-<br/>
 <br/>
 <br/>
 # airflow DB Setup  
@@ -37,7 +36,8 @@ mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치
 <br/>
 <br/>
 ### 파라미터 수정  
-(venv_airflow_3.12) $ vi airflow/airflow.cfg
+(venv_airflow_3.12) $ cd airflow
+(venv_airflow_3.12)~airflow$ vi airflow.cfg
 <br/>
 아래 두 파라미터 찾아 수정  
 sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow_db  
@@ -45,17 +45,20 @@ result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db
 <br/>
 <br/>
 ### DB 스키마 셋업  
-(venv_airflow_3.12) $ sudo /usr/bin/mysql -u root -p  
+(venv_airflow_3.12)~airflow$ sudo /usr/bin/mysql -u root -p  
 (Enter 입력)  
 mysql> CREATE DATABASE airflow_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;  
 mysql> CREATE USER 'airflow' IDENTIFIED BY 'airflow';  
-mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';  
+mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';   
 <br/>
-(venv_airflow_3.12) $ airflow db init  
-
+(venv_airflow_3.12)~airflow$ airflow db init  
+(mysql의 airflow_db 내 테이블 셋팅됨)  
+<br/>
+### 기본 SQLite 삭제 
+(venv_airflow_3.12)~airflow$ rm airflow.db  
+<br/>
 ### 디렉토리 생성  
-(venv_airflow_3.12) $ cd airflow  
-(venv_airflow_3.12) $ mkdir dags plugins config
+(venv_airflow_3.12)~airflow$ mkdir dags plugins config  
 <br/>
 ### airflow Create web User
 (venv_airflow_3.12) $ airflow users create \  

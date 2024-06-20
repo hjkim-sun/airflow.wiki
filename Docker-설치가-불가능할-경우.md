@@ -17,8 +17,11 @@ $ source venv_airflow_3.12/bin/activate
 ### OS 라이브러리 설치 
 (venv_airflow_3.12) $ sudo apt install python3.12-dev pkg-config libmysqlclient-dev build-essential  
 
-mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치  
+(mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치)  
 (venv_airflow_3.12) $ pip install "apache-airflow[mysql]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
+<br/>
+( example_kubernetes_executor dag load용 설치)
+(venv_airflow_3.12) $ pip install "apache-airflow[cncf.kubernetes]==2.9.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.2/constraints-3.12.txt"  
 <br/>
 ### mysql 설치&시작
 (venv_airflow_3.12) $ sudo apt install mysql-server  

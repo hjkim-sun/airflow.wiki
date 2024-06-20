@@ -1,7 +1,7 @@
 docker 설치가 불가능한 환경일 경우 db 와 redis를 별도 설치하여 Celery Executor 환경으로 실습 가능합니다. 
 
 
-# OS Level 준비
+# OS Ready
 ### 파이썬 가상환경 생성
 
 $ sudo apt update  
@@ -32,19 +32,38 @@ mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치
 <br/>
 
 
-# airflow 셋업
+### airflow DB Setup
 (venv_airflow_3.12) $ airflow db init  
 (위 명령 수행시 $HOME/airflow 디렉토리가 생성됨)  
 <br/>
 <br/>
 (venv_airflow_3.12) $ vi airflow/airflow.cfg
 <br/>
-아래 두 파라미터 수정 
-result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow
-sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow
+아래 두 파라미터 찾아 수정 
+sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow  
+result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow  
 <br/>
 <br/>
-
+(venv_airflow_3.12) $ sudo /usr/bin/mysql -u root -p 
+(Enter 입력)  
+mysql> CREATE DATABASE airflow_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;  
+mysql> CREATE USER 'airflow' IDENTIFIED BY 'airflow';  
+mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';  
+<br/>
 (venv_airflow_3.12) $ airflow db init  
-(mysql DB에 스키마 및 테이블 셋팅)
 
+
+### airflow Create web User
+(venv_airflow_3.12) $ airflow users create \  
+                             --username airflow \  
+                             --firstname admin \  
+                             --lastname admin \  
+                             --role Admin \  
+                             --email myemail@email.com \  
+                             --password airflow   
+
+
+### airflow start 
+(venv_airflow_3.12) $ airflow webserver  
+(venv_airflow_3.12) $ airflow scheduler  
+(venv_airflow_3.12) $ airflow celery worker  

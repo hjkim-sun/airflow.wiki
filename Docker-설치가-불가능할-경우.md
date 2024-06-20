@@ -40,8 +40,8 @@ mysql backend DB를 사용하는 경우 mysql 관련 패키지도 함께 설치
 (venv_airflow_3.12) $ vi airflow/airflow.cfg
 <br/>
 아래 두 파라미터 찾아 수정  
-sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow  
-result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow  
+sql_alchemy_conn = mysql+mysqldb://airflow:airflow@127.0.0.1:3306/airflow_db  
+result_backend = db+mysql://airflow:airflow@127.0.0.1:3306/airflow_db  
 <br/>
 <br/>
 ### DB 스키마 셋업  

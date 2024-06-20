@@ -76,9 +76,9 @@ mysql> GRANT ALL PRIVILEGES ON airflow_db.* TO 'airflow';
 (venv_airflow_3.12) $ airflow scheduler  
 (venv_airflow_3.12) $ airflow celery worker  
 <br/>
-웹 브라우저를 열고 localhost:8080 접속 및 example dag 수행하여 정상 처리되는지 확인 
-프로세스를 백그라운드로 실행할 경우 -D 옵션 추가 
-# airflow start 
+웹 브라우저를 열고 localhost:8080 접속 및 example dag 수행하여 정상 처리되는지 확인  
+프로세스를 백그라운드로 실행할 경우 -D 옵션 추가  
+<br/>
 (venv_airflow_3.12) $ airflow webserver -D  
 (venv_airflow_3.12) $ airflow scheduler -D  
 (venv_airflow_3.12) $ airflow celery worker -D  
